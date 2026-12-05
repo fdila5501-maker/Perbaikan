@@ -1,0 +1,14 @@
+name: Build EXE
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - run: Expand-Archive Perkalian2010.zip -DestinationPath src
+      - run: msbuild src/Perkalian2010/Perkalian.sln /p:Configuration=Release /p:TargetFrameworkVersion=v4.7.2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Perkalian-exe
+          path: src/Perkalian2010/Perkalian/bin/Release/Perkalian.exe
